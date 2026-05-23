@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <script>
+            $(document).ready(function(){
+                $('#peopleBtn').click(function(){
+                    // let's make the request to our OWN server!
+                    $.get('/people', function(data){
+                        // log the data to be sure we have it before we dive into manipulating the DOM
+                        console.log("got the data", data);
+                    }, 'json');
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <button id="peopleBtn">People</button>
+    </body>
+</html>
